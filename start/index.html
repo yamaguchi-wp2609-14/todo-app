@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Task | ToDo App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+  <header class="header">
+    <div class="inner-wrap header-inner">
+      <a class="header-logo" href="./index.html"><img src="./images/logo.svg" alt="ToDo App" width="138" height="68"></a>
+      <p class="header-user">山田 花子 さん<span class="header-email">hanako@example.com</span></p>
+      <button class="icon-button" type="button" aria-label="検索">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      </button>
+      <button class="icon-button drawer-button" id="drawer-open" type="button" aria-controls="drawer"
+        aria-expanded="false">
+        <span class="drawer-button-line">
+          <span class="visually-hidden">メニュー開閉</span>
+        </span>
+      </button>
+    </div>
+    <nav class="drawer" id="drawer" aria-label="メニュー">
+      <div class="inner-wrap">
+        <p class="drawer-user">山田 花子 さん<span class="drawer-email">hanako@example.com</span></p>
+        <ul class="drawer-menu">
+          <li><a class="drawer-link" href="./index.html" aria-current="page">My ToDo</a></li>
+          <li><a class="drawer-link" href="./account.html">アカウント設定</a></li>
+          <li><a class="drawer-link" href="./login.html">ログアウト</a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main class="main">
+    <div class="inner-wrap">
+      <h1 class="page-title">My ToDo</h1>
+      <section class="todo-section" aria-labelledby="todo-heading">
+        <h2 class="todo-section-title" id="todo-heading">未完了（3件）</h2>
+        <ul class="todo-list" id="todo-list">
+          <li class="todo-card" data-id="2" data-title="企画書の提出" data-due-date="2026-11-04" data-memo="来期の新規事業の企画書。営業部の数字を反映してから提出する。">
+            <label class="todo-check">
+              <input class="checkbox" type="checkbox">
+              <span class="visually-hidden">完了にする</span>
+            </label>
+            <button class="todo-open" type="button">
+              <span class="todo-title">企画書の提出</span>
+              <span class="todo-memo">来期の新規事業の企画書。営業部の数字を反映してから提出する。</span>
+              <span class="todo-due is-overdue">期限：<time datetime="2026-11-04">2026/11/04</time></span>
+            </button>
+          </li>
+          <li class="todo-card" data-id="4" data-title="B社アプリ基本設計" data-due-date="2026-11-21" data-memo="画面一覧と画面遷移図を作る。">
+            <label class="todo-check">
+              <input class="checkbox" type="checkbox">
+              <span class="visually-hidden">完了にする</span>
+            </label>
+            <button class="todo-open" type="button">
+              <span class="todo-title">B社アプリ基本設計</span>
+              <span class="todo-memo">画面一覧と画面遷移図を作る。</span>
+              <span class="todo-due">期限：<time datetime="2026-11-21">2026/11/21</time></span>
+            </button>
+          </li>
+          <li class="todo-card" data-id="5" data-title="B社アプリMTG" data-due-date="2026-11-27" data-memo="">
+            <label class="todo-check">
+              <input class="checkbox" type="checkbox">
+              <span class="visually-hidden">完了にする</span>
+            </label>
+            <button class="todo-open" type="button">
+              <span class="todo-title">B社アプリMTG</span>
+              <span class="todo-memo"></span>
+              <span class="todo-due">期限：<time datetime="2026-11-27">2026/11/27</time></span>
+            </button>
+          </li>
+        </ul>
+      </section>
+      <section class="todo-section" aria-labelledby="done-heading">
+        <h2 class="todo-section-title" id="done-heading">完了（2件）</h2>
+        <ul class="todo-list" id="done-list">
+          <li class="todo-card is-done" data-id="1" data-title="A社MTG" data-due-date="2026-11-01" data-memo="新サービスの提案。資料は前日までに共有しておく。">
+            <label class="todo-check">
+              <input class="checkbox" type="checkbox" checked>
+              <span class="visually-hidden">未完了に戻す</span>
+            </label>
+            <button class="todo-open" type="button">
+              <span class="todo-title">A社MTG</span>
+              <span class="todo-memo">新サービスの提案。資料は前日までに共有しておく。</span>
+              <span class="todo-due">期限：<time datetime="2026-11-01">2026/11/01</time></span>
+            </button>
+          </li>
+          <li class="todo-card is-done" data-id="3" data-title="外注デザイナー検討" data-due-date="2026-11-05" data-memo="">
+            <label class="todo-check">
+              <input class="checkbox" type="checkbox" checked>
+              <span class="visually-hidden">未完了に戻す</span>
+            </label>
+            <button class="todo-open" type="button">
+              <span class="todo-title">外注デザイナー検討</span>
+              <span class="todo-memo"></span>
+              <span class="todo-due">期限：<time datetime="2026-11-05">2026/11/05</time></span>
+            </button>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <button class="fab" id="add-open" type="button" aria-label="ToDoを追加">
+    <i class="fa-solid fa-plus" aria-hidden="true"></i>
+  </button>
+
+  <dialog class="modal" id="add-modal" aria-labelledby="add-modal-title">
+    <form class="modal-body form" id="add-form" action="./index.html" novalidate>
+      <div class="modal-heading">
+        <h2 class="modal-title" id="add-modal-title">Create ToDo</h2>
+        <button class="icon-button" id="add-close" type="button" aria-label="閉じる">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="field">
+        <label class="label" for="add-title">タイトル<span class="required">※必須</span></label>
+        <input class="input" type="text" id="add-title" name="title" placeholder="例）レポート提出" required
+          aria-describedby="add-title-error">
+        <p class="error-message" id="add-title-error"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="add-due-date">期日<span class="required">※必須</span></label>
+        <input class="input" type="date" id="add-due-date" name="due_date" required
+          aria-describedby="add-due-date-error">
+        <p class="error-message" id="add-due-date-error"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="add-memo">メモ</label>
+        <textarea class="input" id="add-memo" name="memo" rows="5" placeholder="例）提出前に課長にレビューしてもらうこと。"
+          aria-describedby="add-memo-error"></textarea>
+        <p class="error-message" id="add-memo-error"></p>
+      </div>
+      <button class="button button-primary" type="submit">追加</button>
+    </form>
+  </dialog>
+
+  <dialog class="modal" id="edit-modal" aria-labelledby="edit-modal-title">
+    <form class="modal-body form" id="edit-form" action="./index.html" novalidate>
+      <div class="modal-heading">
+        <h2 class="modal-title" id="edit-modal-title">Edit ToDo</h2>
+        <button class="icon-button" id="edit-close" type="button" aria-label="閉じる">
+          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+        </button>
+      </div>
+      <input type="hidden" name="id" id="edit-id" value="">
+      <div class="field">
+        <label class="label" for="edit-title">タイトル<span class="required">※必須</span></label>
+        <input class="input" type="text" id="edit-title" name="title" placeholder="例）レポート提出" required
+          aria-describedby="edit-title-error">
+        <p class="error-message" id="edit-title-error"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="edit-due-date">期日<span class="required">※必須</span></label>
+        <input class="input" type="date" id="edit-due-date" name="due_date" required
+          aria-describedby="edit-due-date-error">
+        <p class="error-message" id="edit-due-date-error"></p>
+      </div>
+      <div class="field">
+        <label class="label" for="edit-memo">メモ</label>
+        <textarea class="input" id="edit-memo" name="memo" rows="5" placeholder="例）提出前に課長にレビューしてもらうこと。"
+          aria-describedby="edit-memo-error"></textarea>
+        <p class="error-message" id="edit-memo-error"></p>
+      </div>
+      <div class="form-actions">
+        <button class="delete-button" id="edit-delete" type="button" aria-label="削除">
+          <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
+        </button>
+        <button class="button button-primary" type="submit">保存</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="./js/drawer.js"></script>
+  <script src="./js/validation.js"></script>
+  <script src="./js/index.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ログイン | ToDo App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <main class="auth">
+    <div class="inner-wrap">
+      <h1 class="app-name"><img src="./images/logo.svg" alt="ToDo App" width="138" height="68"></h1>
+
+      <form class="card form" id="login-form" action="./index.html" novalidate>
+        <div class="field">
+          <label class="label" for="email">メールアドレス</label>
+          <input class="input" type="email" id="email" name="email" placeholder="example@mail.com" autocomplete="email" required aria-describedby="email-error">
+          <p class="error-message" id="email-error"></p>
+        </div>
+        <div class="field">
+          <label class="label" for="password">パスワード</label>
+          <input class="input" type="password" id="password" name="password" placeholder="パスワードを入力" autocomplete="current-password" required aria-describedby="password-error">
+          <p class="error-message" id="password-error"></p>
+        </div>
+        <label class="checkbox-label">
+          <input class="checkbox" type="checkbox" name="remember">
+          ログイン状態を維持する
+        </label>
+        <button class="button button-primary" type="submit">ログイン</button>
+      </form>
+
+      <p class="auth-link">アカウントをお持ちでない方は<a href="./register.html">新規登録</a></p>
+    </div>
+  </main>
+
+  <script src="./js/validation.js"></script>
+  <script src="./js/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,821 @@
+@charset "UTF-8";
+
+:root {
+  --color-main: #2c8666;
+  --color-main-light: #e5e5e5;
+  --color-base-surface: #ebf5f0;
+  --color-text: #333333;
+  --color-text-muted: #888888;
+  --color-text-on-main: #ffffff;
+  --color-accent: #c90000;
+  --color-border: #2c8666;
+  /* 以下の3色はFigmaのバリアブルにないため、見本のスクリーンショットからの推定値 */
+  --color-bg: #f4f4f4;
+  --color-card: #ffffff;
+  --color-todo: #a8d5c1;
+
+  --radius-s: 4px;
+  --radius-m: 16px;
+  --radius-l: 20px;
+  --radius-full: 999px;
+
+  /* % は使う場所の親の幅が基準になる（.inner-wrap は画面の幅、固定配置の FAB・dialog は画面の幅） */
+  --inner-width: min(92%, 798px);
+  --header-height: 46px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Zen Maru Gothic", sans-serif;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  min-height: 100vh;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+.inner-wrap {
+  width: var(--inner-width);
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ===== アイコンボタン ===== */
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 22px;
+  color: var(--color-text);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.icon-button:hover {
+  background-color: rgb(0 0 0 / 0.06);
+}
+
+/* ===== ヘッダー ===== */
+
+/* ドロワーと背景の膜をヘッダーの中に置いているので、FAB（z-index: 10）より上にする */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--color-bg);
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+  height: var(--header-height);
+}
+
+/* 戻るボタンだけは左端に置く */
+.header-back {
+  margin-right: auto;
+}
+
+/* ロゴとユーザー情報は画面幅480px以上で表示する（480px未満ではユーザー情報をドロワーの中に出す） */
+.header-logo,
+.header-user {
+  display: none;
+}
+
+/* ===== ページ ===== */
+
+.main {
+  padding-block: 8px 96px;
+}
+
+.page-title {
+  margin: 0 0 16px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--color-main);
+}
+
+.card {
+  padding: 24px 20px;
+  border-radius: var(--radius-l);
+  background-color: var(--color-card);
+}
+
+.card+.card {
+  margin-top: 20px;
+}
+
+.card-title {
+  margin: 0 0 16px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--color-main);
+}
+
+/* ===== ログイン・ユーザー登録 ===== */
+
+.auth {
+  padding-block: 64px 40px;
+}
+
+.auth .inner-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.app-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--color-main);
+}
+
+.auth .card-title {
+  text-align: center;
+}
+
+.auth-link {
+  margin: 0;
+  text-align: center;
+}
+
+.auth-link a {
+  font-weight: 700;
+  color: var(--color-main);
+}
+
+/* ===== フォーム ===== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-main);
+}
+
+.required {
+  margin-left: 4px;
+  font-size: 11px;
+  color: var(--color-accent);
+}
+
+.input {
+  width: 100%;
+  height: 44px;
+  padding: 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  background-color: var(--color-base-surface);
+  font-size: 16px;
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+textarea.input {
+  height: auto;
+  min-height: 120px;
+  padding: 12px 16px;
+  border-radius: var(--radius-m);
+  resize: vertical;
+}
+
+.input.is-error {
+  border-color: var(--color-accent);
+  background-color: #fdf2f2;
+}
+
+.input.is-error:focus-visible {
+  outline-color: var(--color-accent);
+}
+
+.error-message {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.error-message:empty {
+  display: none;
+}
+
+.hint {
+  margin: 0;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.form .card-title {
+  margin-bottom: 0;
+}
+
+.form .button {
+  width: 100%;
+  margin-top: 8px;
+}
+
+/* ===== チェックボックス ===== */
+
+.checkbox {
+  display: grid;
+  place-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-s);
+  background-color: #ffffff;
+  appearance: none;
+  cursor: pointer;
+}
+
+.checkbox::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background-color: var(--color-text-on-main);
+  clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+  transform: scale(0);
+  transition: transform 0.15s;
+}
+
+.checkbox:checked {
+  background-color: var(--color-main);
+}
+
+.checkbox:checked::before {
+  transform: scale(1);
+}
+
+.checkbox:focus-visible {
+  outline: 2px solid var(--color-main);
+  outline-offset: 2px;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  gap: 8px;
+  cursor: pointer;
+}
+
+/* ===== ボタン ===== */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 47px;
+  padding: 0 24px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-full);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.button-primary {
+  background-color: var(--color-main);
+  color: var(--color-text-on-main);
+}
+
+.button-primary:hover {
+  background-color: color-mix(in srgb, var(--color-main) 85%, #000000);
+}
+
+.button-secondary {
+  border-color: var(--color-border);
+  background-color: var(--color-base-surface);
+  color: var(--color-main);
+}
+
+.button-secondary:hover {
+  background-color: color-mix(in srgb, var(--color-main) 15%, #ffffff);
+}
+
+.button-danger {
+  background-color: var(--color-accent);
+  color: var(--color-text-on-main);
+}
+
+.button-danger:hover {
+  background-color: color-mix(in srgb, var(--color-accent) 85%, #000000);
+}
+
+/* ===== ToDo一覧 ===== */
+
+.todo-section+.todo-section {
+  margin-top: 24px;
+}
+
+.todo-section-title {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--color-text);
+}
+
+.todo-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.todo-card {
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-m);
+  background-color: var(--color-todo);
+}
+
+.todo-check {
+  display: grid;
+  place-items: center;
+  padding: 15px 10px 15px 16px;
+  cursor: pointer;
+}
+
+.todo-check .checkbox {
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+}
+
+.todo-check .checkbox::before {
+  width: 10px;
+  height: 10px;
+}
+
+.todo-open {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  align-self: stretch;
+  min-width: 0;
+  padding: 12px 16px 12px 0;
+  border: 0;
+  background: none;
+  text-align: left;
+  cursor: pointer;
+}
+
+.todo-title {
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+/* 長いメモは2行で省略し、全文は編集のモーダルで確認する */
+.todo-memo {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--color-text);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow-wrap: anywhere;
+}
+
+/* メモが空の行でも span は置いておき、中身が空なら表示しない（編集でメモを足したときに要素を作り直さずに済む） */
+.todo-memo:empty {
+  display: none;
+}
+
+.todo-due {
+  font-size: 12px;
+  color: var(--color-text);
+}
+
+.todo-due.is-overdue {
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.todo-card.is-done {
+  border-color: transparent;
+  background-color: var(--color-main-light);
+}
+
+.todo-card.is-done .todo-title {
+  color: var(--color-text-muted);
+  text-decoration: line-through;
+}
+
+.todo-card.is-done .todo-memo,
+.todo-card.is-done .todo-due {
+  color: var(--color-text-muted);
+}
+
+.empty-message {
+  margin: 0;
+  padding: 48px 0;
+  text-align: center;
+  color: var(--color-text-muted);
+}
+
+/* ===== FAB（ToDoを追加するボタン） ===== */
+
+.fab {
+  position: fixed;
+  right: calc((100% - var(--inner-width)) / 2);
+  bottom: 24px;
+  z-index: 10;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background-color: var(--color-main);
+  font-size: 22px;
+  color: var(--color-text-on-main);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.2);
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.fab:hover {
+  background-color: color-mix(in srgb, var(--color-main) 85%, #000000);
+}
+
+/* ===== ドロワーメニュー ===== */
+
+.drawer-button {
+  position: relative;
+  z-index: 3;
+  transition: color 0.3s;
+}
+
+/* 真ん中の線を .drawer-button-line 本体、上下の線を ::before・::after で描く */
+.drawer-button-line {
+  position: relative;
+  display: block;
+  width: 70%;
+  height: 2px;
+  background-color: currentColor;
+  transition: background-color 0.3s;
+
+  &::before,
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: currentColor;
+    transition: transform 0.3s;
+  }
+
+  &::before {
+    top: -9px;
+  }
+
+  &::after {
+    top: 9px;
+  }
+}
+
+.drawer-button[aria-expanded="true"] {
+  color: var(--color-text-on-main);
+
+  .drawer-button-line {
+    background-color: transparent;
+
+    &::before {
+      transform: translateY(9px) rotate(45deg);
+    }
+
+    &::after {
+      transform: translateY(-9px) rotate(-45deg);
+    }
+  }
+}
+
+.drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  width: 280px;
+  max-width: 80vw;
+  padding: var(--header-height) 24px 24px;
+  background-color: var(--color-main);
+  text-align: right;
+  color: var(--color-text-on-main);
+  transform: translateX(100%);
+  visibility: hidden;
+  transition: transform 0.3s, visibility 0.3s;
+}
+
+.drawer .inner-wrap {
+  width: auto;
+}
+
+/* 開くときは visibility をすぐ切り替える（遅れると、開いた直後にリンクへフォーカスを移せない） */
+.drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  transition: transform 0.3s;
+}
+
+.drawer-user {
+  margin: 16px 0 40px;
+  font-size: 16px;
+}
+
+.drawer-email {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.85;
+}
+
+.drawer-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.drawer-link {
+  display: block;
+  padding: 12px 0;
+  font-size: 16px;
+  color: var(--color-text-on-main);
+  text-decoration: none;
+}
+
+.drawer-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.drawer-link[aria-current="page"] {
+  font-weight: 700;
+}
+
+/* ===== 画面幅480px以上：ドロワーをやめ、上段にロゴ・ユーザー情報・検索、下段にナビゲーションを並べる ===== */
+
+@media (min-width: 480px) {
+  .header-inner {
+    height: auto;
+    padding-block: 12px;
+  }
+
+  .header-logo {
+    display: block;
+    margin-right: auto;
+    line-height: 1;
+
+    img {
+      width: auto;
+      height: 40px;
+    }
+  }
+
+  .header-user {
+    display: block;
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.4;
+    text-align: right;
+  }
+
+  .header-email {
+    display: block;
+    font-size: 11px;
+    color: var(--color-text-muted);
+  }
+
+  .drawer-button,
+  .header-back,
+  .header::before,
+  .drawer-user {
+    display: none;
+  }
+
+  /* 下段の帯。.drawer 自体は画面幅いっぱいに広がり、中身の幅は .inner-wrap でそろえる */
+  .drawer {
+    position: static;
+    width: auto;
+    max-width: none;
+    padding: 0;
+    text-align: left;
+    transform: none;
+    visibility: visible;
+    transition: none;
+  }
+
+  .drawer .inner-wrap {
+    width: var(--inner-width);
+  }
+
+  .drawer-menu {
+    display: flex;
+    gap: 24px;
+  }
+
+  .drawer-link {
+    padding-block: 10px;
+    font-size: 14px;
+  }
+
+  .drawer-link[aria-current="page"] {
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+}
+
+/* ドロワーの後ろの膜。見た目だけなので、ヘッダーの疑似要素で描く */
+.header::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  background-color: rgb(0 0 0 / 0.4);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.header:has(.drawer.is-open)::before {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* ===== モーダル（ToDoの追加・編集） ===== */
+
+.modal {
+  width: var(--inner-width);
+  max-width: none;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-l);
+  background-color: var(--color-card);
+  color: var(--color-text);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 0.2);
+}
+
+.modal-body {
+  padding: 20px 24px 24px;
+}
+
+.modal-body.form {
+  gap: 20px;
+}
+
+.modal-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-right: -8px;
+}
+
+.modal-heading .icon-button {
+  font-size: 26px;
+}
+
+.modal-title {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--color-main);
+}
+
+.form-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.form .form-actions .button {
+  flex: 1;
+  width: auto;
+  margin-top: 0;
+}
+
+.delete-button {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 47px;
+  height: 47px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  font-size: 26px;
+  color: var(--color-accent);
+  cursor: pointer;
+}
+
+.delete-button:hover {
+  background-color: #fdf2f2;
+}
+
+/* 開閉のアニメーション。display と overlay は切り替わる瞬間がずれないよう allow-discrete で遷移させる */
+.modal,
+.modal::backdrop {
+  transition:
+    opacity 0.2s,
+    transform 0.2s,
+    display 0.2s allow-discrete,
+    overlay 0.2s allow-discrete;
+}
+
+.modal {
+  opacity: 0;
+  transform: scale(0.95);
+}
+
+.modal[open] {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.modal::backdrop {
+  background-color: rgb(0 0 0 / 0.4);
+  opacity: 0;
+}
+
+.modal[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  .modal[open]::backdrop {
+    opacity: 0;
+  }
+}
