@@ -78,3 +78,60 @@ todos.forEach((todo) => {
   const item = createTodoItem(todo.id, todo.title, todo.due_date, todo.memo);
   setTodoDone(item, todo.is_done);
 });
+
+
+//　===== タスク追加　=====
+// 以下を初期表示のコードの後に追加します。
+const addOpenButton = document.querySelector('#add-open'); // ＋ボタンを取得します。
+const addModal = document.querySelector('#add-modal'); // 追加モーダルを取得します。
+const addForm = document.querySelector('#add-form'); // 追加フォームを取得します。
+const addTitle = document.querySelector('#add-title'); // タイトル入力欄を取得します。
+const addDueDate = document.querySelector('#add-due-date'); // 期日入力欄を取得します。
+const addMemo = document.querySelector('#add-memo'); // メモ入力欄を取得します。
+const addTitleError = document.querySelector('#add-title-error'); // タイトルのエラー表示欄を取得します。
+const addDueDateError = document.querySelector('#add-due-date-error'); // 期日のエラー表示欄を取得します。
+const addMemoError = document.querySelector('#add-memo-error'); // メモのエラー表示欄を取得します。
+let nextId = Math.max(...todos.map((todo) => todo.id)) + 1; // 登録済みの最大番号に1を足して、次の番号にします。
+
+function clearAddErrors() { // 追加フォームのエラー表示を消す関数です。
+  clearError(addTitle, addTitleError); // タイトル欄のエラーを消します。
+  clearError(addDueDate, addDueDateError); // 期日欄のエラーを消します。
+  clearError(addMemo, addMemoError); // メモ欄のエラーを消します。
+}
+
+function escapeHtml(text) { // 入力文字がHTMLとして解釈されないようにする関数です。
+  const escapeMap = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }; // HTMLで特別な意味を持つ文字の変換表です。
+  return text.replace(/[&<>"']/g, (character) => escapeMap[character]); // 該当する文字を安全な文字列に置き換えます。
+}
+
+addOpenButton.addEventListener('click', () => { // ＋ボタンが押されたときの処理を登録します。
+  addForm.reset(); // 前回入力した値を消します。
+  clearAddErrors(); // 前回のエラー表示を消します。
+  addModal.showModal(); // 追加モーダルを開きます。
+});
+
+addForm.addEventListener('submit', (event) => { // フォームが送信されたときの処理を登録します。
+  event.preventDefault(); // ページが移動・再読み込みされるのを止めます。
+  const title = addTitle.value.trim(); // タイトルを取得し、前後の空白を取り除きます。
+  const dueDate = addDueDate.value; // 期日を取得します。
+  const memo = addMemo.value.trim(); // メモを取得し、前後の空白を取り除きます。
+  clearAddErrors(); // 古いエラー表示を消します。
+
+  if (!title) { // タイトルが空かどうかを調べます。
+    showError(addTitle, addTitleError, 'タイトルを入力してください。'); // 空ならタイトルのエラーを表示します。
+  }
+
+  if (!dueDate) { // 期日が空かどうかを調べます。
+    showError(addDueDate, addDueDateError, '期日を選択してください。'); // 空なら期日のエラーを表示します。
+  }
+
+  if (!title || !dueDate) { // タイトルか期日のどちらかが空なら調べます。
+    return; // Todoを追加せず、ここで処理を終えます。
+  }
+
+  const item = createTodoItem(nextId, escapeHtml(title), dueDate, escapeHtml(memo)); // 入力値からTodoのli要素を作ります。
+  setTodoDone(item, false); // 既存の関数を使い、Todoを未完了リストに入れます。
+  nextId += 1; // 次に使う番号を1つ増やします。
+  addModal.close(); // モーダルを閉じます。
+  addForm.reset(); // 次に開いたときのために入力欄を空にします。
+});
