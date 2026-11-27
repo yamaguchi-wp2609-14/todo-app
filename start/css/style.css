@@ -410,18 +410,13 @@ textarea.input {
   height: 10px;
 }
 
-.todo-open {
+.todo-body {
   display: flex;
   flex: 1;
   flex-direction: column;
   gap: 4px;
-  align-self: stretch;
   min-width: 0;
-  padding: 12px 16px 12px 0;
-  border: 0;
-  background: none;
-  text-align: left;
-  cursor: pointer;
+  padding: 12px 0;
 }
 
 .todo-title {
@@ -429,19 +424,15 @@ textarea.input {
   overflow-wrap: anywhere;
 }
 
-/* 長いメモは2行で省略し、全文は編集のモーダルで確認する */
+/* メモの改行をそのまま表示する */
 .todo-memo {
-  display: -webkit-box;
-  overflow: hidden;
   font-size: 12px;
   color: var(--color-text);
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
+  white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
 
-/* メモが空の行でも span は置いておき、中身が空なら表示しない（編集でメモを足したときに要素を作り直さずに済む） */
+/* メモが空の行は、span の中身が空になるので表示しない */
 .todo-memo:empty {
   display: none;
 }
@@ -468,7 +459,16 @@ textarea.input {
 
 .todo-card.is-done .todo-memo,
 .todo-card.is-done .todo-due {
+  font-weight: 400;
   color: var(--color-text-muted);
+}
+
+.todo-card .delete-button {
+  align-self: center;
+  width: 44px;
+  height: 44px;
+  margin-right: 4px;
+  font-size: 20px;
 }
 
 .empty-message {
@@ -746,19 +746,6 @@ textarea.input {
   font-size: 22px;
   font-weight: 700;
   color: var(--color-main);
-}
-
-.form-actions {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  margin-top: 8px;
-}
-
-.form .form-actions .button {
-  flex: 1;
-  width: auto;
-  margin-top: 0;
 }
 
 .delete-button {

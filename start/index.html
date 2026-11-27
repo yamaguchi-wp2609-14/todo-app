@@ -43,69 +43,12 @@
     <div class="inner-wrap">
       <h1 class="page-title">My ToDo</h1>
       <section class="todo-section" aria-labelledby="todo-heading">
-        <h2 class="todo-section-title" id="todo-heading">未完了（3件）</h2>
-        <ul class="todo-list" id="todo-list">
-          <!-- <li class="todo-card" data-id="2" data-title="企画書の提出" data-due-date="2026-11-04" data-memo="来期の新規事業の企画書。営業部の数字を反映してから提出する。">
-            <label class="todo-check">
-              <input class="checkbox" type="checkbox">
-              <span class="visually-hidden">完了にする</span>
-            </label>
-            <button class="todo-open" type="button">
-              <span class="todo-title">企画書の提出</span>
-              <span class="todo-memo">来期の新規事業の企画書。営業部の数字を反映してから提出する。</span>
-              <span class="todo-due is-overdue">期限：<time datetime="2026-11-04">2026/11/04</time></span>
-            </button>
-          </li>
-          <li class="todo-card" data-id="4" data-title="B社アプリ基本設計" data-due-date="2026-11-21" data-memo="画面一覧と画面遷移図を作る。">
-            <label class="todo-check">
-              <input class="checkbox" type="checkbox">
-              <span class="visually-hidden">完了にする</span>
-            </label>
-            <button class="todo-open" type="button">
-              <span class="todo-title">B社アプリ基本設計</span>
-              <span class="todo-memo">画面一覧と画面遷移図を作る。</span>
-              <span class="todo-due">期限：<time datetime="2026-11-21">2026/11/21</time></span>
-            </button>
-          </li>
-          <li class="todo-card" data-id="5" data-title="B社アプリMTG" data-due-date="2026-11-27" data-memo="">
-            <label class="todo-check">
-              <input class="checkbox" type="checkbox">
-              <span class="visually-hidden">完了にする</span>
-            </label>
-            <button class="todo-open" type="button">
-              <span class="todo-title">B社アプリMTG</span>
-              <span class="todo-memo"></span>
-              <span class="todo-due">期限：<time datetime="2026-11-27">2026/11/27</time></span>
-            </button>
-          </li> -->
-        </ul>
+        <h2 class="todo-section-title" id="todo-heading">未完了</h2>
+        <ul class="todo-list" id="todo-list"></ul>
       </section>
       <section class="todo-section" aria-labelledby="done-heading">
-        <h2 class="todo-section-title" id="done-heading">完了（2件）</h2>
-        <ul class="todo-list" id="done-list">
-          <!-- <li class="todo-card is-done" data-id="1" data-title="A社MTG" data-due-date="2026-11-01" data-memo="新サービスの提案。資料は前日までに共有しておく。">
-            <label class="todo-check">
-              <input class="checkbox" type="checkbox" checked>
-              <span class="visually-hidden">未完了に戻す</span>
-            </label>
-            <button class="todo-open" type="button">
-              <span class="todo-title">A社MTG</span>
-              <span class="todo-memo">新サービスの提案。資料は前日までに共有しておく。</span>
-              <span class="todo-due">期限：<time datetime="2026-11-01">2026/11/01</time></span>
-            </button>
-          </li>
-          <li class="todo-card is-done" data-id="3" data-title="外注デザイナー検討" data-due-date="2026-11-05" data-memo="">
-            <label class="todo-check">
-              <input class="checkbox" type="checkbox" checked>
-              <span class="visually-hidden">未完了に戻す</span>
-            </label>
-            <button class="todo-open" type="button">
-              <span class="todo-title">外注デザイナー検討</span>
-              <span class="todo-memo"></span>
-              <span class="todo-due">期限：<time datetime="2026-11-05">2026/11/05</time></span>
-            </button>
-          </li> -->
-        </ul>
+        <h2 class="todo-section-title" id="done-heading">完了</h2>
+        <ul class="todo-list" id="done-list"></ul>
       </section>
     </div>
   </main>
@@ -144,41 +87,6 @@
     </form>
   </dialog>
 
-  <dialog class="modal" id="edit-modal" aria-labelledby="edit-modal-title">
-    <form class="modal-body form" id="edit-form" action="./index.html" novalidate>
-      <div class="modal-heading">
-        <h2 class="modal-title" id="edit-modal-title">Edit ToDo</h2>
-        <button class="icon-button" id="edit-close" type="button" aria-label="閉じる">
-          <i class="fa-solid fa-xmark" aria-hidden="true"></i>
-        </button>
-      </div>
-      <input type="hidden" name="id" id="edit-id" value="">
-      <div class="field">
-        <label class="label" for="edit-title">タイトル<span class="required">※必須</span></label>
-        <input class="input" type="text" id="edit-title" name="title" placeholder="例）レポート提出" required
-          aria-describedby="edit-title-error">
-        <p class="error-message" id="edit-title-error"></p>
-      </div>
-      <div class="field">
-        <label class="label" for="edit-due-date">期日<span class="required">※必須</span></label>
-        <input class="input" type="date" id="edit-due-date" name="due_date" required
-          aria-describedby="edit-due-date-error">
-        <p class="error-message" id="edit-due-date-error"></p>
-      </div>
-      <div class="field">
-        <label class="label" for="edit-memo">メモ</label>
-        <textarea class="input" id="edit-memo" name="memo" rows="5" placeholder="例）提出前に課長にレビューしてもらうこと。"
-          aria-describedby="edit-memo-error"></textarea>
-        <p class="error-message" id="edit-memo-error"></p>
-      </div>
-      <div class="form-actions">
-        <button class="delete-button" id="edit-delete" type="button" aria-label="削除">
-          <i class="fa-regular fa-trash-can" aria-hidden="true"></i>
-        </button>
-        <button class="button button-primary" type="submit">保存</button>
-      </div>
-    </form>
-  </dialog>
 
   <script src="./js/drawer.js"></script>
   <script src="./js/validation.js"></script>
