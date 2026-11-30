@@ -66,20 +66,45 @@ item.remove();
  updateCounts();
 
 });
-//完了・未完了の切り替え
-// const todoCheck = item.querySelector('.todo-check');
-// if(todoCheck.addEventListener('change')){
-
-// }
-// item.querySelector('.checkbox').addEventListener('change','(event)=>{}
-//   return item;
-// }
+// //完了・未完了の切り替え
 const checkbox = item.querySelector('.checkbox');
-
 checkbox.addEventListener('change',(event)=>{
-  setTodoDone(item,event.target.character);
-
+  setTodoDone(item,event.target.checked);
 });
+
+
+return item;
+}
+
+// todoList.addEventListener('change',(event)=> {
+//   // console.log(event.target.closest('.todo-card'));
+//   if(event.target.type !== 'checkbox'){
+//     return;
+//   }
+//   setTodoDone(event.target.closest('.todo-card'),event.target.checked);
+// });
+
+// doneList.addEventListener('change',(event)=> {
+//   // console.log(event.target.closest('.todo-card'));
+//   if(event.target.type !== 'checkbox'){
+//     return;
+//   }
+//   setTodoDone(event.target.closest('.todo-card'),event.target.checked);
+// });
+
+
+// handleTodoCheckbox(todoList);
+// handleTodoCheckbox(doneList);
+
+
+// function handleTodoCheckbox(list){
+//   list.addEventListener('change',(event)=>{
+//     if(event.target.type !== 'checkbox'){
+//     return;
+//   }
+//   setTodoDone(event.target.closest('.todo-card'),event.target.checked);
+//   })
+// }
 
 // 行を完了・未完了のどちらかのリストに入れる
 
