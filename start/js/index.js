@@ -54,10 +54,37 @@ function createTodoItem(id, title, dueDate, memo) {
     </button>
   `;
 
-  return item;
-}
+// //削除ボタンをクリックしたら
+const deleteBtn = item.querySelector('.delete-button');
+console.log(deleteBtn)
+
+deleteBtn.addEventListener('click',()=>{
+  
+// //Todoが消える
+item.remove();
+// //件数が更新され
+ updateCounts();
+
+});
+//完了・未完了の切り替え
+// const todoCheck = item.querySelector('.todo-check');
+// if(todoCheck.addEventListener('change')){
+
+// }
+// item.querySelector('.checkbox').addEventListener('change','(event)=>{}
+//   return item;
+// }
+const checkbox = item.querySelector('.checkbox');
+
+checkbox.addEventListener('change',(event)=>{
+  setTodoDone(item,event.target.character);
+
+});
 
 // 行を完了・未完了のどちらかのリストに入れる
+
+
+
 function setTodoDone(item, isDone) {
   item.querySelector('.checkbox').checked = isDone;
 
@@ -135,3 +162,13 @@ addForm.addEventListener('submit', (event) => { // フォームが送信され�
   addModal.close(); // モーダルを閉じます。
   addForm.reset(); // 次に開いたときのために入力欄を空にします。
 });
+
+// const deleteBtn = document.querySelectorAll('.delete-button');
+// console.log(deleteBtn);
+
+// deleteBtn.forEach((btn)=>{
+//   btn.addEventListener('click',()=>{
+//     console.log(`ID${btn.parentElement.dataset.id}の削除ボタンがクリックされました`);
+//   });
+// });
+
