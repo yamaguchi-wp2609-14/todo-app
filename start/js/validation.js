@@ -6,6 +6,7 @@ function showError(input, error, message) {
 }
 
 function clearError(input, error) {
-  error.textContent = '';
   input.classList.remove('is-error');
+  error.textContent = '';
+ 
 }
