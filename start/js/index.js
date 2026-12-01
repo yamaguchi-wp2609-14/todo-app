@@ -75,7 +75,6 @@ checkbox.addEventListener('change',(event)=>{
 
 return item;
 }
-
 // todoList.addEventListener('change',(event)=> {
 //   // console.log(event.target.closest('.todo-card'));
 //   if(event.target.type !== 'checkbox'){
@@ -108,8 +107,6 @@ return item;
 
 // 行を完了・未完了のどちらかのリストに入れる
 
-
-
 function setTodoDone(item, isDone) {
   item.querySelector('.checkbox').checked = isDone;
 
@@ -129,6 +126,7 @@ function setTodoDone(item, isDone) {
 todos.forEach((todo) => {
   const item = createTodoItem(todo.id, todo.title, todo.due_date, todo.memo);
   setTodoDone(item, todo.is_done);
+  
 });
 
 
@@ -196,4 +194,3 @@ addForm.addEventListener('submit', (event) => { // フォームが送信され�
 //     console.log(`ID${btn.parentElement.dataset.id}の削除ボタンがクリックされました`);
 //   });
 // });
-
