@@ -123,9 +123,22 @@ document.querySelector('#add-close').addEventListener('click', () => {
 addForm.addEventListener('submit', (event) => {
   event.preventDefault();
   let isValid = true;
+  // const title = addTitleInput.value.trim();
+  // const memo = addMemoInput.value.trim();
 
+  //空または空白文字のみのチェック
   clearError(addTitleInput, addTitleError);
-  if (addTitleInput.value === '') {
+  if(/^\s*$/.test(addTitleInput.value))
+  {
+    showError(addTitleInput, addTitleError, 'タイトルを入力してください');
+    isValid = false;
+  }
+
+
+//101文字以上かチェック
+clearError(addTitleInput, addTitleError);
+  if(/^.{1,100}$/u.test(addTitleInput.value))
+  {
     showError(addTitleInput, addTitleError, 'タイトルを入力してください');
     isValid = false;
   }
@@ -146,3 +159,25 @@ addForm.addEventListener('submit', (event) => {
 
   addModal.close();
 });
+
+//blurイベント
+// addTitleInput.addEventListener('input',()=>{
+//   console.log('タイトルの入力欄で入力されました');
+// });
+
+addTitleInput.addEventListener('blur',()=>{
+  // console.log('タイトルの入力欄からフォーカスが外れました');
+  clearError(addTitleInput, addTitleError);
+  if(addTitleInput.value === ''){
+    showError(addTitleInput, addTitleError, 'タイトルを入力してください');
+  }
+});
+  // console.log('タイトルの入力欄からフォーカスが外れました');
+  addDueDateError.addEventListener('blur',()=>{
+  clearError(addDueDateInput, addDueDateError);
+  if(addDueDateInput.value === ''){
+    showError(addDueDateInput, addDueDateError, '期日を入力してください');
+  }
+
+});
+ 

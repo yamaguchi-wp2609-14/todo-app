@@ -10,3 +10,8 @@ function clearError(input, error) {
   error.textContent = '';
  
 }
+//正規表現
+const str = '12345';
+const pattern = /^[1-9]\d{4}$/;
+const result = pattern.test(str);
+console.log(result); 
