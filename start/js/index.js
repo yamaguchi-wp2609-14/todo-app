@@ -1,7 +1,10 @@
+// localStorage.setItem('name','やまだ');
+console.log(localStorage.getItem('name'));
+
 // ===== ToDo一覧 =====
 
 // 最初に表示するデータ。PHP の段階では、データベースから取り出した結果にあたる（並べ替えも PHP の段階で扱う）
-const todos = [
+const initialTodos = [
   { id: 1, title: 'A社MTG', due_date: '2026-11-01', memo: '新サービスの提案。資料は前日までに共有しておく。', is_done: true },
   { id: 2, title: '企画書の提出', due_date: '2026-11-04', memo: '来期の新規事業の企画書。営業部の数字を反映してから提出する。', is_done: false },
   { id: 3, title: '外注デザイナー検討', due_date: '2026-11-05', memo: '', is_done: true },
@@ -9,8 +12,9 @@ const todos = [
   { id: 5, title: 'B社アプリMTG', due_date: '2026-11-27', memo: '', is_done: false },
 ];
 
-// データベースでは自動で連番が付く。ここでは次に使う番号を自分で数える
-let nextId = 6;
+const storageKey = 'todoAppTodos';
+const todos = loadTodos();
+let nextId = todos.reduce((maxId, todo) => Math.max(maxId, todo.id), 0) + 1;
 
 const todoList = document.querySelector('#todo-list');
 const doneList = document.querySelector('#done-list');
@@ -25,6 +29,45 @@ const addDueDateInput = document.querySelector('#add-due-date');
 const addDueDateError = document.querySelector('#add-due-date-error');
 const addMemoInput = document.querySelector('#add-memo');
 // const todoList = document.querySelector('#todo-list');
+
+function isValidTodos(data) {
+  return Array.isArray(data) && data.every((todo) =>
+    todo !== null &&
+    typeof todo === 'object' &&
+    Number.isInteger(todo.id) &&
+    typeof todo.title === 'string' &&
+    typeof todo.due_date === 'string' &&
+    typeof todo.memo === 'string' &&
+    typeof todo.is_done === 'boolean'
+  );
+}
+
+function loadTodos() {
+  try {
+    const savedTodos = localStorage.getItem(storageKey);
+    if (savedTodos === null) {
+      return initialTodos;
+    }
+
+    const parsedTodos = JSON.parse(savedTodos);
+    if (!isValidTodos(parsedTodos)) {
+      throw new Error('保存データの形式が正しくありません。');
+    }
+
+    return parsedTodos;
+  } catch (error) {
+    console.error('ToDoデータを読み込めませんでした。', error);
+    return initialTodos;
+  }
+}
+
+function saveTodos() {
+  try {
+    localStorage.setItem(storageKey, JSON.stringify(todos));
+  } catch (error) {
+    console.error('ToDoデータを保存できませんでした。', error);
+  }
+}
 
 // 2026-11-20 → 2026/11/20
 function formatDate(dateString) {
@@ -68,14 +111,28 @@ function createTodoItem(id, title, dueDate, memo) {
 
   // 行を作るときに、その行のチェックボックスと削除ボタンにイベントを付ける
   item.querySelector('.checkbox').addEventListener('change', (event) => {
-    
-    setTodoDone(item, event.target.checked);
+    const todo = todos.find((todo) => todo.id === Number(item.dataset.id));
+    if (!todo) {
+      console.error('完了状態を更新するToDoが見つかりません。');
+      return;
+    }
 
+    todo.is_done = event.target.checked;
+    setTodoDone(item, todo.is_done);
+    saveTodos();
   });
 
   item.querySelector('.delete-button').addEventListener('click', () => {
+    const todoIndex = todos.findIndex((todo) => todo.id === Number(item.dataset.id));
+    if (todoIndex === -1) {
+      console.error('削除するToDoが見つかりません。');
+      return;
+    }
+
+    todos.splice(todoIndex, 1);
     item.remove();
     updateCounts();
+    saveTodos();
   });
 
   return item;
@@ -84,13 +141,10 @@ function createTodoItem(id, title, dueDate, memo) {
 // 行を完了・未完了のどちらかのリストに入れる
 function setTodoDone(item, isDone) {
   item.querySelector('.checkbox').checked = isDone;
-// console.log(isDone)
   if (isDone) {
-    // console.log('完了');
     item.classList.add('is-done');
     doneList.append(item);
   } else {
-    // console.log('未完了');
     item.classList.remove('is-done');
     todoList.append(item);
   }
@@ -129,17 +183,10 @@ addForm.addEventListener('submit', (event) => {
   //空または空白文字のみのチェック
   clearError(addTitleInput, addTitleError);
 
-  if(/^\s*$/.test(addTitleInput.value));
-  {
+  if (/^\s*$/.test(addTitleInput.value)) {
     showError(addTitleInput, addTitleError, 'タイトルを入力してください');
     isValid = false;
   }
-
-  
-  // if (addTitleInput.value === '') {
-  //   showError(addTitleInput, addTitleError, 'タイトルを入力してください');
-  //   isValid = false;
-  // }
 
   clearError(addDueDateInput, addDueDateError);
   if (addDueDateInput.value === '') {
@@ -151,9 +198,18 @@ addForm.addEventListener('submit', (event) => {
     return;
   }
 
-  const item = createTodoItem(nextId, addTitleInput.value, addDueDateInput.value, addMemoInput.value);
+  const todo = {
+    id: nextId,
+    title: addTitleInput.value,
+    due_date: addDueDateInput.value,
+    memo: addMemoInput.value,
+    is_done: false,
+  };
+  todos.push(todo);
+  const item = createTodoItem(todo.id, todo.title, todo.due_date, todo.memo);
   setTodoDone(item, false);
   nextId++;
+  saveTodos();
 
   addModal.close();
 });
