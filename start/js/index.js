@@ -128,20 +128,18 @@ addForm.addEventListener('submit', (event) => {
 
   //空または空白文字のみのチェック
   clearError(addTitleInput, addTitleError);
-  if(/^\s*$/.test(addTitleInput.value))
+
+  if(/^\s*$/.test(addTitleInput.value));
   {
     showError(addTitleInput, addTitleError, 'タイトルを入力してください');
     isValid = false;
   }
 
-
-//101文字以上かチェック
-clearError(addTitleInput, addTitleError);
-  if(/^.{1,100}$/u.test(addTitleInput.value))
-  {
-    showError(addTitleInput, addTitleError, 'タイトルを入力してください');
-    isValid = false;
-  }
+  
+  // if (addTitleInput.value === '') {
+  //   showError(addTitleInput, addTitleError, 'タイトルを入力してください');
+  //   isValid = false;
+  // }
 
   clearError(addDueDateInput, addDueDateError);
   if (addDueDateInput.value === '') {
